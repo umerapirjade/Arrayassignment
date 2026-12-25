@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sort Names Alphabetically</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 100px auto;
+            padding: 25px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            padding: 10px;
+            border: 1px solid gray;
+            border-radius: 5px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        button:hover {
+            background-color: darkblue;
+        }
+
+        #result {
+            background-color: #eeeeee;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Sort Names Alphabetically</h2>
+
+    <input type="text" id="name" placeholder="Enter a name">
+
+    <button onclick="addName()">Add Name</button>
+    <button onclick="sortNames()">Sort</button>
+    <button onclick="resetNames()">Reset</button>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+    let names = [];
+
+    function addName() {
+        let name = document.getElementById("name").value.trim();
+
+        if (name === "") {
+            alert("Enter a name");
+            return;
+        }
+
+        names.push(name);
+        document.getElementById("name").value = "";
+        displayNames();
+    }
+
+    function sortNames() {
+        names.sort(function(a, b) {
+            return a.localeCompare(b);
+        });
+
+        displayNames();
+    }
+
+    function displayNames() {
+        document.getElementById("result").innerHTML =
+            names.join(", ");
+    }
+
+    function resetNames() {
+        names = [];
+        document.getElementById("name").value = "";
+        document.getElementById("result").innerHTML = "";
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To-Do List Manager</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+        }
+
+        .container {
+            width: 400px;
+            margin: 100px auto;
+            padding: 25px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            padding: 10px;
+            width: 90%;
+            margin-bottom: 10px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: darkblue;
+        }
+
+        li {
+            list-style: none;
+            background-color: #eeeeee;
+            padding: 10px;
+            margin: 10px 0;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .delete {
+            background-color: red;
+        }
+
+        .delete:hover {
+            background-color: darkred;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>To-Do List Manager</h2>
+
+    <input type="text" id="task" placeholder="Enter a task">
+
+    <button onclick="addTask()">Add Task</button>
+    <button onclick="clearAll()">Clear All</button>
+
+    <ul id="list"></ul>
+</div>
+
+<script>
+    let tasks = [];
+
+    function addTask() {
+        let task = document.getElementById("task").value.trim();
+
+        if (task === "") {
+            alert("Enter a task");
+            return;
+        }
+
+        tasks.push(task);
+        document.getElementById("task").value = "";
+        displayTasks();
+    }
+
+    function displayTasks() {
+        let list = document.getElementById("list");
+        list.innerHTML = "";
+
+        tasks.forEach(function(task, index) {
+            let li = document.createElement("li");
+            li.textContent = task;
+
+            let btn = document.createElement("button");
+            btn.textContent = "Delete";
+            btn.className = "delete";
+
+            btn.onclick = function() {
+                deleteTask(index);
+            };
+
+            li.appendChild(btn);
+            list.appendChild(li);
+        });
+    }
+
+    function deleteTask(index) {
+        tasks.splice(index, 1);
+        displayTasks();
+    }
+
+    function clearAll() {
+        tasks = [];
+        displayTasks();
+    }
+</script>
+
+</body>
+</html>

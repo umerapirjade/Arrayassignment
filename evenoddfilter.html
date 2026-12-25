@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Filter Odd and Even Numbers</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: 100px auto;
+            padding: 25px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            padding: 10px;
+            width: 90%;
+            margin-bottom: 10px;
+            border: 1px solid gray;
+            border-radius: 5px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: darkblue;
+        }
+
+        #result {
+            background-color: #eeeeee;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Filter Odd and Even Numbers</h2>
+
+    <input type="text" id="numbers"
+           placeholder="Enter numbers (1,2,3,4,5)">
+
+    <button onclick="filterNumbers()">Filter</button>
+    <button onclick="resetNumbers()">Reset</button>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+    function filterNumbers() {
+        let input = document.getElementById("numbers").value;
+
+        if (input.trim() === "") {
+            alert("Enter numbers first");
+            return;
+        }
+
+        let numbers = input.split(",").map(Number);
+
+        let even = numbers.filter(function(n) {
+            return n % 2 === 0;
+        });
+
+        let odd = numbers.filter(function(n) {
+            return n % 2 !== 0;
+        });
+
+        document.getElementById("result").innerHTML =
+            "Even Numbers: " + even.join(", ") + "<br>" +
+            "Odd Numbers: " + odd.join(", ");
+    }
+
+    function resetNumbers() {
+        document.getElementById("numbers").value = "";
+        document.getElementById("result").innerHTML = "";
+    }
+</script>
+
+</body>
+</html>

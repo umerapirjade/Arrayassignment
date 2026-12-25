@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search in an Array</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+        }
+
+        .container {
+            width: 450px;
+            margin: 100px auto;
+            padding: 25px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        input {
+            padding: 10px;
+            border: 1px solid gray;
+            border-radius: 5px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: darkblue;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Search in an Array</h2>
+
+    <input type="text" id="searchInput"
+           placeholder="Enter a name">
+
+    <button onclick="searchArray()">Search</button>
+
+    <p id="result"></p>
+
+</div>
+
+<script>
+    let names = ["Apple", "Mango", "Tata", "Google", "Microsoft"];
+
+    function searchArray() {
+        let value = document.getElementById("searchInput")
+                    .value.trim().toLowerCase();
+
+        let result = document.getElementById("result");
+
+        let matches = names.filter(function(name) {
+            return name.toLowerCase().includes(value);
+        });
+
+        if (value === "") {
+            result.innerHTML = "Please enter a name";
+        }
+        else if (matches.length > 0) {
+            result.innerHTML = "Matches found: " + matches.join(", ");
+            result.style.color = "green";
+        }
+        else {
+            result.innerHTML = "No matches found";
+            result.style.color = "red";
+        }
+    }
+</script>
+
+</body>
+</html>
